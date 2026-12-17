@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none;transition:none}
   .cursor{animation:none}
-  .layout-posters .project.open :is(.detail-text,.detail-close){animation:none}
+  .layout-posters .project.open .detail-text{animation:none}
   .xpbar i{transition:none}
   .about-fan img{transition:none}
   .contact .pill,.contact .pill .arr{transition:none}
@@ -224,7 +224,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
 .layout-posters .project.open .proj-detail{display:grid;flex:1}
 @keyframes detailIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .layout-posters .project.open .detail-text{animation:detailIn .45s .06s cubic-bezier(.22,1,.36,1) both}
-.layout-posters .project.open .detail-close{animation:detailIn .4s .22s cubic-bezier(.22,1,.36,1) both}
 .proj-detail{grid-template-columns:1fr;gap:clamp(24px,4vw,44px);align-items:center;padding:clamp(26px,4vw,44px);border-radius:var(--radius);position:relative;text-align:left}
 #codelo .proj-detail{background:#ffc900}
 #arc .proj-detail{background:#74b9f2}
@@ -236,9 +235,6 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
 .detail-desc{font-size:1.08rem;line-height:1.65;margin:0;max-width:48ch}
 .detail-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:24px}
 .detail-links a,.snake-link{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92rem;color:inherit;text-decoration:underline;text-underline-offset:4px}
-.detail-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:var(--cream);font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
-#vdb-stack .detail-close{background:var(--cream);color:var(--ink);transition:background .2s ease,color .2s ease}
-#vdb-stack .detail-close:hover,#vdb-stack .detail-close:focus-visible{background:var(--accent);color:var(--cream)}
 
 .layout-posters #snake{cursor:auto}
 .has-cursor,.has-cursor *{cursor:none!important}
@@ -362,7 +358,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>CodeLo</h3>
       </div>
       <p class="proj-reveal">An exam code editor for schools: tests, exams and daily coding exercises in a controlled environment.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">CodeLo</h3><p class="detail-desc">Open source and built on VDB-Editor. Students join over LAN with no cloud or accounts, and integrated Safe Exam Browser support keeps everything locked down.</p><div class="detail-links"><a href="https://codelo.org" target="_blank" rel="noopener">codelo.org ↗</a><a href="https://github.com/TibeDev/CodeLo" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">CodeLo</h3><p class="detail-desc">Open source and built on VDB-Editor. Students join over LAN with no cloud or accounts, and integrated Safe Exam Browser support keeps everything locked down.</p><div class="detail-links"><a href="https://codelo.org" target="_blank" rel="noopener">codelo.org ↗</a><a href="https://github.com/TibeDev/CodeLo" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
       <div class="field field-yellow flush">
         <div class="art-col" aria-hidden="true"><div class="art-fit"><svg class="art-svg" viewBox="0 0 120 150" fill="none"><path d="M35 62V46a25 25 0 0 1 50 0v16" stroke="#141310" stroke-width="10"/><rect x="18" y="58" width="84" height="66" rx="10" fill="#141310"/><circle cx="60" cy="86" r="8" fill="#ffc900"/><rect x="56.5" y="90" width="7" height="14" rx="3.5" fill="#ffc900"/></svg></div></div>
       </div>
@@ -374,7 +370,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>Arc</h3>
       </div>
       <p class="proj-reveal">An editor with everything you need for dev work, built so you can make it truly yours.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">Arc</h3><p class="detail-desc">An editor you own and can shape to fit your workflow. Remote development support through Arc Mobile lets you control your agents from your favorite place.</p><div class="detail-links"><a href="https://github.com/TibeDev/arc-editor" target="_blank" rel="noopener">arc-editor ↗</a><a href="https://github.com/TibeDev/arc-mobile" target="_blank" rel="noopener">arc-mobile ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">Arc</h3><p class="detail-desc">An editor you own and can shape to fit your workflow. Remote development support through Arc Mobile lets you control your agents from your favorite place.</p><div class="detail-links"><a href="https://github.com/TibeDev/arc-editor" target="_blank" rel="noopener">arc-editor ↗</a><a href="https://github.com/TibeDev/arc-mobile" target="_blank" rel="noopener">arc-mobile ↗</a></div></div></div>
       <div class="field field-sky flush">
         <div class="art-fit"><svg class="art-svg" viewBox="0 0 300 175" fill="none" aria-hidden="true"><path d="M28 168A122 122 0 0 1 272 168" stroke="#141310" stroke-width="19"/><path d="M60 168A90 90 0 0 1 240 168" stroke="#ff4d00" stroke-width="19"/><path d="M92 168A58 58 0 0 1 208 168" stroke="#ffc900" stroke-width="19"/><circle cx="150" cy="168" r="13" fill="#fffdf7"/></svg></div>
       </div>
@@ -386,7 +382,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>Skill Day</h3>
       </div>
       <p class="proj-reveal">A simple app for planning and learning the skills you actually want.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">Skill Day</h3><p class="detail-desc">I wanted to learn new skills the Duolingo way, but with control over what I learn and how I learn it. Skill Day is a simple app for setting up your own plan and working through the skills you want.</p><div class="detail-links"><a href="https://github.com/TibeDev/skill-day-app" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">Skill Day</h3><p class="detail-desc">I wanted to learn new skills the Duolingo way, but with control over what I learn and how I learn it. Skill Day is a simple app for setting up your own plan and working through the skills you want.</p><div class="detail-links"><a href="https://github.com/TibeDev/skill-day-app" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
       <div class="field field-mint flush">
         <div class="art-fit"><svg class="art-svg" viewBox="0 0 300 200" aria-hidden="true"><circle cx="24" cy="26" r="11" fill="#ff4d00"/><circle cx="66" cy="26" r="11" fill="#ff4d00"/><circle cx="108" cy="26" r="11" fill="#ff4d00"/><circle cx="150" cy="26" r="11" fill="#ff4d00"/><circle cx="192" cy="26" r="11" fill="#ff4d00"/><circle cx="234" cy="26" r="11" fill="#ff4d00"/><circle cx="276" cy="26" r="11" fill="#ff4d00"/><circle cx="24" cy="64" r="11" fill="#ff4d00"/><circle cx="66" cy="64" r="11" fill="#ff4d00"/><circle cx="108" cy="64" r="11" fill="#ff4d00"/><circle cx="150" cy="64" r="11" fill="#ff4d00"/><circle cx="192" cy="64" r="11" fill="#ff4d00"/><circle cx="234" cy="64" r="11" fill="#ff4d00"/><circle cx="276" cy="64" r="11" fill="#ff4d00"/><circle cx="24" cy="102" r="11" fill="#ff4d00"/><circle cx="66" cy="102" r="11" fill="#ff4d00"/><circle cx="108" cy="102" r="11" fill="#ff4d00"/><circle cx="150" cy="102" r="11" fill="#ff4d00"/><circle cx="192" cy="102" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="234" cy="102" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="276" cy="102" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="24" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="66" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="108" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="150" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="192" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="234" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="276" cy="140" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="24" cy="178" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="66" cy="178" r="11" fill="none" stroke="#141310" stroke-width="2.5"/><circle cx="108" cy="178" r="11" fill="none" stroke="#141310" stroke-width="2.5"/></svg></div>
       </div>
@@ -398,7 +394,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>VDB-Editor</h3>
       </div>
       <p class="proj-reveal">A browser playground: HTML, CSS and JS side by side with live preview.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">VDB-Editor</h3><p class="detail-desc">A browser playground with HTML, CSS and JavaScript side by side, resizable panels and live preview. It autosaves locally, has a theme switcher and can import .html files.</p><div class="detail-links"><a href="https://github.com/TibeDev/VDB-Editor" target="_blank" rel="noopener">GitHub ↗</a><a href="https://tibedev.github.io/VDB-Editor/" target="_blank" rel="noopener">Live demo ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">VDB-Editor</h3><p class="detail-desc">A browser playground with HTML, CSS and JavaScript side by side, resizable panels and live preview. It autosaves locally, has a theme switcher and can import .html files.</p><div class="detail-links"><a href="https://github.com/TibeDev/VDB-Editor" target="_blank" rel="noopener">GitHub ↗</a><a href="https://tibedev.github.io/VDB-Editor/" target="_blank" rel="noopener">Live demo ↗</a></div></div></div>
       <div class="field field-peach flush">
         <div class="art-col" aria-hidden="true"><div class="glyph">&lt;<span class="slash">/</span>&gt;</div></div>
       </div>
@@ -427,7 +423,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>Markit</h3>
       </div>
       <p class="proj-reveal">Click your dev site, queue the edit, let your coding agent apply it.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">Markit</h3><p class="detail-desc">A tiny overlay for your local dev site. Click any element, add a note or mark it for deletion, and your coding agent works through the queue. It also publishes design variants to a gallery so you can pick one.</p><div class="detail-links"><a href="https://github.com/TibeDev/markit" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">Markit</h3><p class="detail-desc">A tiny overlay for your local dev site. Click any element, add a note or mark it for deletion, and your coding agent works through the queue. It also publishes design variants to a gallery so you can pick one.</p><div class="detail-links"><a href="https://github.com/TibeDev/markit" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
       <div class="field field-markit">
         <img class="markit-icon" src="assets/markit-icon.svg" alt="" aria-hidden="true">
       </div>
@@ -439,7 +435,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
         <h3>vdb-stack</h3>
       </div>
       <p class="proj-reveal">My workflow, turned into simple .md files.</p>
-      <div class="proj-detail"><button class="detail-close" aria-label="Close details"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="detail-text"><h3 class="detail-title">VDB-Stack</h3><p class="detail-desc">I didn’t like how my agents operated, or how often I had to send the same prompts again and again. So I turned my workflow into simple .md files that automate a lot of it.</p><div class="detail-links"><a href="https://github.com/TibeDev/vdb-stack" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
+      <div class="proj-detail"><div class="detail-text"><h3 class="detail-title">VDB-Stack</h3><p class="detail-desc">I didn’t like how my agents operated, or how often I had to send the same prompts again and again. So I turned my workflow into simple .md files that automate a lot of it.</p><div class="detail-links"><a href="https://github.com/TibeDev/vdb-stack" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
       <div class="field field-black">
         <div class="poster">
           <h4>VDB-STACK</h4>
@@ -819,7 +815,7 @@ function closeDetail(cell,animate=true){
 expandCells.forEach(cell=>{
   cell._closedH=cell.offsetHeight;
   cell.setAttribute('tabindex','0');cell.setAttribute('aria-expanded','false');
-  cell.querySelector('.detail-close').addEventListener('click',e=>{e.stopPropagation();closeDetail(cell);cell.focus();});
+  cell.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&cell.classList.contains('open'))closeDetail(cell);});
   function openDetail(){
     const before=rects(),top=cell.offsetTop;
     const mates=allCells.filter(c=>c.offsetTop===top);
