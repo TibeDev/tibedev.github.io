@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tibe Van den Brande, student builder</title>
-<meta name="description" content="Portfolio of Tibe Van den Brande (TibeDev): CodeLo, Arc, Skill Day, VDB-Editor, Snake and vdb-stack. Tools for school, code and learning.">
+<meta name="description" content="Portfolio of Tibe Van den Brande (TibeDev): CodeLo, Arc, Skill Day, VDB-Editor, Snake, Markit and vdb-stack. Tools for school, code and learning.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 :root{
   --paper:#f5f3ee; --ink:#141310; --grey:#6f6e66; --line:#ddd9cd; --accent:#ff4d00;
   --cream:#fffdf7; --codebg:#171912;
-  --yellow:#ffc900; --sky:#74b9f2; --mint:#9fe3bb; --coral:#ff7a59; --peach:#ffc09a; --beige:#e9dfc9;
+  --yellow:#ffc900; --sky:#74b9f2; --mint:#9fe3bb; --coral:#ff7a59; --peach:#ffc09a; --beige:#e9dfc9; --amber:#ffc46b;
   --radius:22px;
 }
 *{box-sizing:border-box}
@@ -85,7 +85,7 @@ h2.big{font-size:clamp(2.4rem,6vw,5rem);line-height:1;letter-spacing:-.03em;marg
 /* scenes */
 .field{border-radius:var(--radius);padding:clamp(26px,5vw,64px);display:flex;align-items:center;justify-content:center;min-height:430px;position:relative;overflow:hidden}
 .field-yellow{background:var(--yellow)} .field-sky{background:var(--sky)} .field-mint{background:var(--mint)}
-.field-coral{background:var(--coral)} .field-peach{background:var(--peach)} .field-black{background:var(--ink)}
+.field-coral{background:var(--coral)} .field-peach{background:var(--peach)} .field-black{background:var(--ink)} .field-markit{background:var(--amber)}
 
 
 
@@ -230,6 +230,7 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
 #arc .proj-detail{background:#74b9f2}
 #skill-day .proj-detail{background:#9fe3bb}
 #vdb-editor .proj-detail{background:#ffc09a}
+#markit .proj-detail{background:#ffc46b}
 #vdb-stack .proj-detail{background:#141310;color:var(--paper)}
 .detail-title{font-size:clamp(2rem,4vw,3.1rem);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
 .detail-desc{font-size:1.08rem;line-height:1.65;margin:0;max-width:48ch}
@@ -252,10 +253,10 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
 .layout-posters .field{flex:none}
 .layout-posters #codelo .field,.layout-posters #arc .field{height:450px}
 .layout-posters #skill-day .field,.layout-posters #snake .field,.layout-posters #vdb-editor .field{height:390px}
-.layout-posters #vdb-stack .field{height:330px}
+.layout-posters #markit .field,.layout-posters #vdb-stack .field{height:330px}
 .layout-posters #codelo,.layout-posters #arc{grid-column:span 6}
-.layout-posters #skill-day,.layout-posters #snake,.layout-posters #vdb-editor{grid-column:span 4}
-.layout-posters #vdb-stack{grid-column:span 12}
+.layout-posters #skill-day,.layout-posters #snake,.layout-posters #vdb-editor,.layout-posters #markit{grid-column:span 4}
+.layout-posters #vdb-stack{grid-column:span 8}
 .layout-posters .proj-head{position:absolute;left:28px;bottom:24px;z-index:3;width:min(580px,86%)}
 .layout-posters .proj-head h3{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.02}
 .proj-reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;margin:0;padding:36px;font-size:1.25rem;line-height:1.5;color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease;pointer-events:none;z-index:4}
@@ -264,13 +265,14 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
 .layout-posters .project:hover .proj-head h3{opacity:0}
 .layout-posters .poster h4{transition:opacity .3s ease}
 .layout-posters .project:hover .poster h4{opacity:0}
-.layout-posters .field :is(.art-svg,.art-col,.glyph){transition:opacity .3s ease}
-.layout-posters .project:hover .field :is(.art-svg,.art-col,.glyph){opacity:0}
+.layout-posters .field :is(.art-svg,.art-col,.glyph,.markit-logo){transition:opacity .3s ease}
+.layout-posters .project:hover .field :is(.art-svg,.art-col,.glyph,.markit-logo){opacity:0}
 .layout-posters #vdb-stack .proj-reveal{color:var(--paper)}
 .layout-posters #vdb-stack .proj-head{color:var(--paper)}
 .layout-posters #vdb-stack .proj-head small{color:#c9c6bb}
 .layout-posters #vdb-stack .proj-links a{color:var(--paper)}
 .layout-posters .art-svg{width:auto;height:60%;max-width:80%}
+.markit-logo{display:block;width:min(84%,360px);height:auto}
 .layout-posters .glyph{font-size:clamp(120px,22vw,190px)}
 .layout-posters #snake-grid{width:min(264px,92%)}
 .layout-posters #snake .field{height:390px;padding:20px}
@@ -288,10 +290,11 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
   .hero h1 .line2{white-space:normal}
 
   .layout-posters{grid-template-columns:1fr}
-  .layout-posters #codelo,.layout-posters #arc,.layout-posters #skill-day,.layout-posters #snake,.layout-posters #vdb-editor,.layout-posters #vdb-stack{grid-column:auto}
+  .layout-posters #codelo,.layout-posters #arc,.layout-posters #skill-day,.layout-posters #snake,.layout-posters #vdb-editor,.layout-posters #markit,.layout-posters #vdb-stack{grid-column:auto}
   .layout-posters .field{height:340px}
   .layout-posters #snake .field{height:340px}
   .layout-posters #snake-grid{width:min(232px,92%)}
+  .layout-posters #markit .field{height:280px}
   .layout-posters #vdb-stack .field{height:290px}
 
   .about{overflow:hidden}
@@ -417,7 +420,19 @@ footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px}
       </div>
     </article>
 
-    <!-- 06 VDB-STACK -->
+    <!-- 06 MARKIT -->
+    <article class="project rv" id="markit">
+      <div class="proj-head">
+        <h3>Markit</h3>
+      </div>
+      <p class="proj-reveal">Click your dev site, queue the edit, let your coding agent apply it.</p>
+      <div class="proj-detail"><button class="detail-close" aria-label="Close details">×</button><div class="detail-text"><h3 class="detail-title">Markit</h3><p class="detail-desc">A tiny overlay for your local dev site. Click any element, add a note or mark it for deletion, and your coding agent works through the queue. It also publishes design variants to a gallery so you can pick one.</p><div class="detail-links"><a href="https://github.com/TibeDev/markit" target="_blank" rel="noopener">GitHub ↗</a></div></div></div>
+      <div class="field field-markit">
+        <img class="markit-logo" src="assets/markit-logo.svg" alt="" aria-hidden="true">
+      </div>
+    </article>
+
+    <!-- 07 VDB-STACK -->
     <article class="project rv" id="vdb-stack">
       <div class="proj-head">
         <h3>vdb-stack</h3>
@@ -723,7 +738,7 @@ if(doodleFrames.length&&matchMedia('(pointer:fine)').matches&&!matchMedia('(pref
 const allCells=[...document.querySelectorAll('.layout-posters .project')];
 const expandCells=allCells.filter(c=>c.id!=='snake');
 let openCell=null,openGroup=null;
-const ICON_SEL='.field :is(.art-fit,.glyph,.chips), .proj-head h3, #snake-grid';
+const ICON_SEL='.field :is(.art-fit,.glyph,.chips,.markit-logo), .proj-head h3, #snake-grid';
 // Drawing rect of an SVG icon: element box may be letterboxed (height:60%
 // vs viewBox aspect), so fit viewBox into the local box, then re-apply the
 // cell scale (sx,sy) the rect was measured under.
