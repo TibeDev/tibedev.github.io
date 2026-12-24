@@ -1,0 +1,38 @@
+---
+layout: layout.njk
+---
+{% set pageTitle = title | postTitle %}
+{% set pageTags = tags | postTags %}
+<article class="post-page wrap">
+  <a class="back-link mono" href="/blog/"><span aria-hidden="true">←</span> all posts</a>
+  <header class="post-header">
+    {% if pageTitle %}
+    <h1 class="post-title">{{ pageTitle | escape }}</h1>
+    <div class="post-meta">
+      <time class="post-date mono" datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time>
+      {% if pageTags | length %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in pageTags %}<li class="tag mono">{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ page.url }}">copy link</button>
+    </div>
+    {% else %}
+    <div class="post-meta post-note-meta">
+      <h1 class="post-note-date"><time class="mono" datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time></h1>
+      {% if pageTags | length %}
+      <ul class="tag-list" aria-label="Tags">
+        {% for tag in pageTags %}<li class="tag mono">{{ tag | escape }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ page.url }}">copy link</button>
+    </div>
+    {% endif %}
+  </header>
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+  <footer class="post-footer">
+    <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ page.url }}">copy link</button>
+  </footer>
+</article>

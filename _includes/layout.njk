@@ -1,0 +1,54 @@
+<!doctype html>
+{% set docTitle = documentTitle or title or site.title %}
+{% set docDescription = metaDescription or description or site.description %}
+{% set canonicalHref = canonical or (site.url + (page.url or "/blog/")) %}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ docTitle | escape }}</title>
+<meta name="description" content="{{ docDescription | escape }}">
+<link rel="canonical" href="{{ canonicalHref | escape }}">
+{% if showRss %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.blogTitle | escape }}" href="{{ site.url }}/blog/feed.xml">
+{% endif %}
+<meta property="og:title" content="{{ docTitle | escape }}">
+<meta property="og:description" content="{{ docDescription | escape }}">
+<meta property="og:type" content="{{ ogType or 'website' }}">
+<meta property="og:url" content="{{ canonicalHref | escape }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23141310'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23ff4d00' font-family='monospace' font-weight='bold'>&lt;/&gt;</text></svg>">
+<link rel="stylesheet" href="/assets/blog.css">
+<script src="/assets/blog.js" defer></script>
+</head>
+<body class="{{ bodyClass or 'blog-page' }}">
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/">tibe<span>dev</span></a>
+    <nav class="main" aria-label="Main">
+      <a href="/#work">work</a>
+      <a href="/#about">about</a>
+      <a href="/blog/"{% if activePage == "blog" %} class="active" aria-current="page"{% endif %}>blog</a>
+      <a href="/#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Tibe Van den Brande</span>
+    <span><a href="/blog/">blog</a> · built for fun<span class="mark">.</span></span>
+  </div>
+</footer>
+
+<p class="sr-only" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+</body>
+</html>

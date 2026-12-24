@@ -1,0 +1,63 @@
+---
+layout: layout.njk
+permalink: /blog/index.html
+title: "Blog — Tibe Van den Brande"
+documentTitle: "Blog — Tibe Van den Brande"
+description: "Random notes and longer articles by Tibe Van den Brande."
+activePage: blog
+showRss: true
+ogType: website
+bodyClass: blog-index
+---
+{% set postCount = collections.posts | length %}
+<div class="wrap blog-page">
+  <header class="blog-intro">
+    <p class="kicker mono">blog<span class="mark">.</span></p>
+    <div class="blog-intro-row">
+      <div>
+        <h1 class="blog-title">notes<span class="mark">.</span></h1>
+        <p class="blog-lede">Random notes and longer articles about code, tools and whatever I'm building.</p>
+      </div>
+      <a class="rss-link mono" href="/blog/feed.xml">rss feed <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <div class="blog-layout">
+    <div class="feed-col">
+      {% if postCount %}
+      <div class="filter-bar">
+        <div class="filter-chips" role="group" aria-label="Filter posts by tag">
+          <button class="chip-btn" type="button" data-tag-filter="" aria-pressed="true">all <span class="chip-count">{{ postCount }}</span></button>
+          {% for item in collections.posts | tagCounts %}
+          <button class="chip-btn" type="button" data-tag-filter="{{ item.tag | escape }}" aria-pressed="false">{{ item.tag | escape }} <span class="chip-count">{{ item.count }}</span></button>
+          {% endfor %}
+        </div>
+        <p class="filter-status mono" data-filter-count aria-live="polite">{{ postCount }} post{% if postCount != 1 %}s{% endif %}</p>
+      </div>
+      <div class="post-feed" data-post-feed>
+        {% for post in collections.posts %}
+        {% include "post-card.njk" %}
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p>No posts yet<span class="mark">.</span></p>
+        <p class="mono">Add a post folder in <code>posts/</code> to publish the first note. <a href="https://github.com/TibeDev/tibedev.github.io/blob/master/BLOG.md" target="_blank" rel="noopener">read the posting guide ↗</a></p>
+      </div>
+      {% endif %}
+    </div>
+
+    <aside class="activity" aria-labelledby="activity-title" data-github-activity>
+      <div class="activity-head">
+        <h2 class="activity-title" id="activity-title">recent github activity</h2>
+        <a class="activity-profile" href="https://github.com/{{ site.githubUsername }}" target="_blank" rel="noopener">@{{ site.githubUsername }} ↗</a>
+      </div>
+      <div class="activity-body" data-activity-list aria-live="polite" aria-busy="true">
+        <p class="activity-status mono">loading recent activity…</p>
+      </div>
+      <noscript>
+        <p class="activity-status mono">Enable JavaScript for recent activity, or <a href="https://github.com/{{ site.githubUsername }}">visit GitHub ↗</a>.</p>
+      </noscript>
+    </aside>
+  </div>
+</div>
