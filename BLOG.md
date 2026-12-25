@@ -126,13 +126,13 @@ The RSS feed is at `/blog/feed.xml`.
 
 ## Release posts
 
-Actual GitHub Releases from TibeDev repositories become blog posts automatically. Drafts and prereleases are ignored. The hourly workflow `.github/workflows/releases.yml` checks for new releases; start it manually from **Actions → Publish release blog posts** or with:
+New GitHub Releases from TibeDev repositories become blog posts automatically. Drafts and prereleases are ignored. The hourly workflow `.github/workflows/releases.yml` checks for new releases; start it manually from **Actions → Publish release blog posts** or with:
 
 ```sh
 gh workflow run releases.yml --ref master
 ```
 
-Each published release creates `posts/release-<repo>-<tag>/index.md` with `release: true`, the release notes as its body, and a link to the GitHub release. `.github/release-state.json` records processed releases so each release publishes once, and existing releases are backfilled. Run the same sync locally with `npm run releases`.
+Each published release creates `posts/release-<repo>-<tag>/index.md` with `release: true`, the release notes as its body, and a link to the GitHub release. `.github/release-state.json` records processed releases so each release publishes once. Existing releases are already marked as processed in this file, so only releases published after setup become posts. Keep the state file. Run the same sync locally with `npm run releases`.
 
 The blog filters `blogs` and `releases` combine with search. `release: true` is hidden metadata only; release cards get no visible tag or badge.
 
