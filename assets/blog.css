@@ -64,6 +64,11 @@ nav.main a.nav-github svg{display:block}
 .view-btn{appearance:none;border:0;background:transparent;color:var(--grey);font-size:.65rem;letter-spacing:.05em;padding:5px 10px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
 .view-btn:hover{color:var(--ink)}
 .view-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+.blog-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.post-filters{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-btn{appearance:none;border:1px solid var(--line);border-radius:999px;background:var(--cream);color:var(--grey);font-size:.65rem;letter-spacing:.05em;padding:6px 11px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+.filter-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 
 /* layout */
 .blog-layout{display:flex;flex-direction:column;gap:clamp(34px,5vw,56px)}
@@ -218,6 +223,7 @@ body > footer{border-top:1px solid var(--line);padding:22px 0 34px}
 @media (max-width:600px){
   .post-feed{grid-template-columns:1fr}
   .view-toggle{display:none}
+  .blog-controls{width:100%}
   .search-field{flex:1 1 100%;max-width:none;padding:11px 16px}
   .search-field svg{width:18px;height:18px}
   .search-input{font-size:.9rem}
@@ -226,6 +232,6 @@ body > footer{border-top:1px solid var(--line);padding:22px 0 34px}
   html{scroll-behavior:auto}
   .feed-item{animation:none;opacity:1;transform:none}
   .cursor{display:none}
-  .copy-btn,.read-link,.view-btn,.feed-title a{transition:none}
+  .copy-btn,.read-link,.view-btn,.filter-btn,.feed-title a{transition:none}
   .nav-toggle,nav.main,nav.main a{transition:none}
 }

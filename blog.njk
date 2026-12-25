@@ -21,9 +21,15 @@ bodyClass: blog-index
           <span class="sr-only">Search posts</span>
           <input class="search-input mono" type="search" name="q" placeholder="search posts…" autocomplete="off" data-post-search>
         </label>
-        <div class="view-toggle" role="group" aria-label="Post layout">
-          <button class="view-btn mono" type="button" data-view-set="grid" aria-pressed="true">grid</button>
-          <button class="view-btn mono" type="button" data-view-set="list" aria-pressed="false">list</button>
+        <div class="blog-controls">
+          <div class="post-filters" role="group" aria-label="Post filters">
+            <button class="filter-btn mono" type="button" data-kind-filter="blog" aria-pressed="false">blogs</button>
+            <button class="filter-btn mono" type="button" data-kind-filter="release" aria-pressed="false">releases</button>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Post layout">
+            <button class="view-btn mono" type="button" data-view-set="grid" aria-pressed="true">grid</button>
+            <button class="view-btn mono" type="button" data-view-set="list" aria-pressed="false">list</button>
+          </div>
         </div>
       </div>
       <div class="post-feed" data-post-feed>
@@ -31,7 +37,7 @@ bodyClass: blog-index
         {% include "post-card.njk" %}
         {% endfor %}
       </div>
-      <p class="search-empty mono" data-search-empty hidden>no posts match that search<span class="mark">.</span></p>
+      <p class="search-empty mono" data-search-empty hidden>no posts match that search or filter<span class="mark">.</span></p>
       {% else %}
       <div class="empty-state">
         <p>No posts yet<span class="mark">.</span></p>

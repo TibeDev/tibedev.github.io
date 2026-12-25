@@ -208,22 +208,34 @@
     const entries = items.map((item) => ({
       item,
       text: (item.dataset.search || "").toLowerCase(),
+      kind: item.dataset.postKind || "blog",
     }));
+    const filterButtons = Array.from(document.querySelectorAll("[data-kind-filter]"));
+    let activeKind = "";
 
     function applySearch(query) {
       const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
       const visibleItems = [];
       for (const entry of entries) {
-        const match = terms.every((term) => entry.text.includes(term));
+        const match =
+          (!activeKind || entry.kind === activeKind) &&
+          terms.every((term) => entry.text.includes(term));
         entry.item.hidden = !match;
-        if (match) {
-          visibleItems.push(entry.item);
-        }
+        if (match) visibleItems.push(entry.item);
       }
       layoutGrid(visibleItems);
-      if (empty) {
-        empty.hidden = visibleItems.length > 0;
-      }
+      if (empty) empty.hidden = visibleItems.length > 0;
+    }
+
+    for (const button of filterButtons) {
+      button.addEventListener("click", () => {
+        const kind = button.dataset.kindFilter || "";
+        activeKind = activeKind === kind ? "" : kind;
+        for (const item of filterButtons) {
+          item.setAttribute("aria-pressed", String(item.dataset.kindFilter === activeKind));
+        }
+        applySearch(input.value);
+      });
     }
 
     input.addEventListener("input", () => applySearch(input.value));

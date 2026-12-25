@@ -109,6 +109,7 @@ console.log("hello");
 npm install
 npm run dev
 npm run build
+npm run releases
 ```
 
 `npm run dev` starts Eleventy's local server at `http://localhost:8080`; open `/blog/` or `/editor/`. The editor's **upload post** action always commits to `master` through GitHub, even when opened locally, so use `git pull` afterwards. `npm run build` writes the static site to `_site/`.
@@ -122,3 +123,23 @@ gh api -X PUT repos/TibeDev/tibedev.github.io/pages -f build_type=workflow
 ```
 
 The RSS feed is at `/blog/feed.xml`.
+
+## Release posts
+
+Actual GitHub Releases from TibeDev repositories become blog posts automatically. Drafts and prereleases are ignored. The hourly workflow `.github/workflows/releases.yml` checks for new releases; start it manually from **Actions → Publish release blog posts** or with:
+
+```sh
+gh workflow run releases.yml --ref master
+```
+
+Each published release creates `posts/release-<repo>-<tag>/index.md` with `release: true`, the release notes as its body, and a link to the GitHub release. `.github/release-state.json` records processed releases so each release publishes once, and existing releases are backfilled. Run the same sync locally with `npm run releases`.
+
+The blog filters `blogs` and `releases` combine with search. `release: true` is hidden metadata only; release cards get no visible tag or badge.
+
+To include private repositories and avoid public API rate limits, create a fine-grained read-only token with access to your repositories (Contents: Read and Metadata: Read) and save it as the repository secret `RELEASES_TOKEN`:
+
+```sh
+gh secret set RELEASES_TOKEN --repo TibeDev/tibedev.github.io
+```
+
+Without the secret, the workflow checks public repositories only.
