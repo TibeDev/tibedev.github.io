@@ -1,7 +1,7 @@
 {% set cardTitle = post.data.title | postTitle %}
 {% set postBody = post.templateContent | resolvePostUrls(post.url) %}
 {% set longPost = postBody | isLongPost %}
-<article class="feed-item{% if not cardTitle %} feed-note{% endif %}" data-post-item data-layout-key="{{ post.url }}" data-search="{{ (cardTitle ~ ' ' ~ (postBody | stripHtml)) | lower | escape }}">
+<article class="feed-item{% if not cardTitle %} feed-note{% endif %}" data-post-item data-post-kind="{% if post.data.release %}release{% else %}blog{% endif %}" data-layout-key="{{ post.url }}" data-search="{{ (cardTitle ~ ' ' ~ (postBody | stripHtml)) | lower | escape }}">
   {% if cardTitle %}
   <h2 class="feed-title"><a href="{{ post.url }}">{{ cardTitle | escape }}</a></h2>
   {% endif %}

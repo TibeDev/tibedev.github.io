@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "releases": {
+    "arc-editor:438555239": {
+      "repo": "arc-editor",
+      "tag": "v0.1.1",
+      "published_at": "2026-11-08T22:08:45Z",
+      "post": "posts/release-arc-editor-v0-1-1/index.md"
+    },
+    "arc-editor:438673032": {
+      "repo": "arc-editor",
+      "tag": "v0.1.2",
+      "published_at": "2026-11-09T02:10:03Z",
+      "post": "posts/release-arc-editor-v0-1-2/index.md"
+    },
+    "arc-editor:442325522": {
+      "repo": "arc-editor",
+      "tag": "v0.1.3",
+      "published_at": "2026-11-12T00:02:18Z",
+      "post": "posts/release-arc-editor-v0-1-3/index.md"
+    },
+    "arc-editor:462605499": {
+      "repo": "arc-editor",
+      "tag": "v0.1.4",
+      "published_at": "2026-11-29T19:26:32Z",
+      "post": "posts/release-arc-editor-v0-1-4/index.md"
+    },
+    "arc-editor:476047295": {
+      "repo": "arc-editor",
+      "tag": "v0.1.5",
+      "published_at": "2026-12-10T01:28:55Z",
+      "post": "posts/release-arc-editor-v0-1-5/index.md"
+    },
+    "arc-editor:493960065": {
+      "repo": "arc-editor",
+      "tag": "v0.1.6",
+      "published_at": "2026-12-23T03:28:19Z",
+      "post": "posts/release-arc-editor-v0-1-6/index.md"
+    },
+    "arc-editor:496339322": {
+      "repo": "arc-editor",
+      "tag": "v0.1.7",
+      "published_at": "2026-12-24T16:14:52Z",
+      "post": "posts/release-arc-editor-v0-1-7/index.md"
+    },
+    "arc-mobile:462337984": {
+      "repo": "arc-mobile",
+      "tag": "v0.1.0+13",
+      "published_at": "2026-11-29T12:36:22Z",
+      "post": "posts/release-arc-mobile-v0-1-0-13/index.md"
+    },
+    "arc-mobile:462345048": {
+      "repo": "arc-mobile",
+      "tag": "v0.1.0+15",
+      "published_at": "2026-11-29T12:48:25Z",
+      "post": "posts/release-arc-mobile-v0-1-0-15/index.md"
+    },
+    "arc-mobile:462719347": {
+      "repo": "arc-mobile",
+      "tag": "v0.1.0+16",
+      "published_at": "2026-11-29T22:35:53Z",
+      "post": "posts/release-arc-mobile-v0-1-0-16/index.md"
+    },
+    "CodeLo:361441273": {
+      "repo": "CodeLo",
+      "tag": "v1.0.0",
+      "published_at": "2026-07-29T00:18:15Z",
+      "post": "posts/release-codelo-v1-0-0/index.md"
+    },
+    "markit:485477785": {
+      "repo": "markit",
+      "tag": "v0.0.1",
+      "published_at": "2026-12-16T21:22:19Z",
+      "post": "posts/release-markit-v0-0-1/index.md"
+    },
+    "markit:485605831": {
+      "repo": "markit",
+      "tag": "v0.0.2",
+      "published_at": "2026-12-16T23:33:38Z",
+      "post": "posts/release-markit-v0-0-2/index.md"
+    },
+    "markit:485712539": {
+      "repo": "markit",
+      "tag": "v0.0.3",
+      "published_at": "2026-12-17T01:51:09Z",
+      "post": "posts/release-markit-v0-0-3/index.md"
+    },
+    "markit:486550374": {
+      "repo": "markit",
+      "tag": "v0.0.4",
+      "published_at": "2026-12-17T15:00:07Z",
+      "post": "posts/release-markit-v0-0-4/index.md"
+    },
+    "markit:486923580": {
+      "repo": "markit",
+      "tag": "v0.0.5",
+      "published_at": "2026-12-17T19:39:22Z",
+      "post": "posts/release-markit-v0-0-5/index.md"
+    },
+    "markit:491608795": {
+      "repo": "markit",
+      "tag": "v0.0.6",
+      "published_at": "2026-12-21T17:48:41Z",
+      "post": "posts/release-markit-v0-0-6/index.md"
+    },
+    "skill-day-app:479846290": {
+      "repo": "skill-day-app",
+      "tag": "v0.1.0",
+      "published_at": "2026-12-12T21:19:49Z",
+      "post": "posts/release-skill-day-app-v0-1-0/index.md"
+    },
+    "skill-day-app:479863301": {
+      "repo": "skill-day-app",
+      "tag": "v0.1.1",
+      "published_at": "2026-12-12T21:46:40Z",
+      "post": "posts/release-skill-day-app-v0-1-1/index.md"
+    },
+    "skill-day-app:480353826": {
+      "repo": "skill-day-app",
+      "tag": "v0.2.0",
+      "published_at": "2026-12-13T11:47:03Z",
+      "post": "posts/release-skill-day-app-v0-2-0/index.md"
+    },
+    "skill-day-app:480359197": {
+      "repo": "skill-day-app",
+      "tag": "v0.2.1",
+      "published_at": "2026-12-13T11:54:36Z",
+      "post": "posts/release-skill-day-app-v0-2-1/index.md"
+    },
+    "vdb-stack:486532185": {
+      "repo": "vdb-stack",
+      "tag": "v1.0.0",
+      "published_at": "2026-12-17T14:48:00Z",
+      "post": "posts/release-vdb-stack-v1-0-0/index.md"
+    }
+  }
+}
