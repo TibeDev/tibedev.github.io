@@ -1,0 +1,20 @@
+---
+layout: layout.njk
+bodyClass: blog-post
+---
+{% set pageTitle = title | postTitle %}
+<article class="post-page wrap">
+  <a class="back-link mono" href="/blog/"><span aria-hidden="true">←</span> all posts</a>
+  {% if pageTitle %}
+  <header class="post-header">
+    <h1 class="post-title">{{ pageTitle | escape }}</h1>
+  </header>
+  {% endif %}
+  <div class="post-body">
+    {{ content | safe }}
+  </div>
+  <footer class="post-footer">
+    <time class="post-date mono" datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time>
+    <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ page.url }}">copy link</button>
+  </footer>
+</article>

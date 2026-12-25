@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="editor-oauth-worker" content="https://tibedev-editor-oauth.vercel.app">
+<meta name="theme-color" content="#f5f3ee">
+<title>editor — TibeDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/editor/styles.css">
+</head>
+<body class="editor-app" data-auth="locked">
+<header class="editor-topbar">
+  <div class="editor-topbar-in">
+    <a class="editor-brand" href="/blog/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>tibe<span class="brand-dot">dev</span><span class="brand-sep">/</span>editor</span>
+    </a>
+    <button id="connect-btn" class="connect-btn mono" type="button" aria-haspopup="dialog">connect GitHub</button>
+  </div>
+</header>
+
+<main class="editor-page editor-lock" id="lock-screen" aria-labelledby="lock-title">
+  <section class="lock-card">
+    <h1 id="lock-title">This editor is locked.</h1>
+    <button id="lock-connect-btn" class="primary-btn lock-login-btn" type="button">login with GitHub</button>
+    <p id="lock-message" class="lock-copy" role="status" aria-live="polite" hidden></p>
+    <p id="lock-error" class="dialog-error lock-error" role="alert" hidden></p>
+  </section>
+</main>
+
+<main class="editor-page editor-app-shell" id="editor-app-shell">
+  <section class="editor-meta" aria-label="Post details">
+    <input id="title" class="title-input" type="text" placeholder="Post title (optional)" aria-label="Post title" autocomplete="off">
+  </section>
+
+  <section class="editor-shell" aria-label="Post editor">
+    <div class="editor-toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
+      <button class="tool-btn" type="button" data-action="bold" aria-label="Bold" title="Bold" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a4 4 0 0 1 0 8H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="italic" aria-label="Italic" title="Italic" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-9M14 20H5M15 4 9 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="heading" aria-label="Heading" title="Heading" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M18 4v16M6 12h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="quote" aria-label="Quote" title="Quote" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5c0 3-2 5-5 5M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5c0 3-2 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="list" aria-label="Bullet list" title="Bullet list" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="numbered" aria-label="Numbered list" title="Numbered list" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 5l1.5-1v4M4 12h2.5l-2.5 3h2.5M4 17.5h1.5a1.25 1.25 0 0 1 0 2.5H4m0 0h1.5a1.25 1.25 0 0 1 0 2.5H4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="link" aria-label="Link" title="Link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="code" aria-label="Code block" title="Code block">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="table" aria-label="Table" title="Table">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M3 15h18M9 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="image" aria-label="Add image" title="Add image">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9.5" r="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m21 16-5-5-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="file" aria-label="Add file" title="Add file">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="align-left" aria-label="Align image left" title="Align image left" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="align-center" aria-label="Center image" title="Center image" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M5 18h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="align-right" aria-label="Align image right" title="Align image right" aria-pressed="false" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M10 12h10M6 18h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="delete-block" aria-label="Delete table or code block" title="Delete table or code block" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <button class="tool-btn" type="button" data-action="undo" aria-label="Undo" title="Undo (Ctrl+Z)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="tool-btn" type="button" data-action="redo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H9.5a5.5 5.5 0 0 0 0 11H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+    <div class="editor-body" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Post body" data-placeholder="Start writing…" spellcheck="true"></div>
+    <div class="editor-drop-line" id="drop-line" aria-hidden="true" hidden></div>
+  </section>
+
+  <div class="editor-footer">
+    <div class="editor-actions">
+      <label class="draft-field"><input id="draft" type="checkbox"><span>draft (hide from blog)</span></label>
+      <button id="upload-btn" class="upload-btn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>upload post</span>
+      </button>
+    </div>
+    <p id="result" class="result mono" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<input id="image-input" type="file" accept="image/*" multiple hidden>
+<input id="file-input" type="file" multiple hidden>
+
+<dialog id="link-dialog" class="editor-dialog editor-dialog--small" aria-labelledby="link-title">
+  <form id="link-form" class="dialog-panel">
+    <div class="dialog-head">
+      <h2 id="link-title">add link</h2>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <label class="dialog-field"><span>url</span><input id="link-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com"></label>
+    <p id="link-error" class="dialog-error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <span class="dialog-spacer"></span>
+      <button class="secondary-btn" type="button" data-close-dialog>cancel</button>
+      <button class="primary-btn" type="submit">insert link</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="/editor/app.js"></script>
+</body>
+</html>

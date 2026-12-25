@@ -1,0 +1,44 @@
+---
+layout: layout.njk
+permalink: /blog/index.html
+title: "Blog — Tibe Van den Brande"
+documentTitle: "Blog — Tibe Van den Brande"
+description: "Random notes and longer articles by Tibe Van den Brande."
+activePage: blog
+showRss: true
+ogType: website
+bodyClass: blog-index
+---
+{% set postCount = collections.posts | length %}
+<div class="wrap blog-page" data-blog-page data-view="grid">
+  <h1 class="sr-only">Blog</h1>
+  <div class="blog-layout">
+    <div class="feed-col">
+      {% if postCount %}
+      <div class="blog-bar">
+        <label class="search-field">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="sr-only">Search posts</span>
+          <input class="search-input mono" type="search" name="q" placeholder="search posts…" autocomplete="off" data-post-search>
+        </label>
+        <div class="view-toggle" role="group" aria-label="Post layout">
+          <button class="view-btn mono" type="button" data-view-set="grid" aria-pressed="true">grid</button>
+          <button class="view-btn mono" type="button" data-view-set="list" aria-pressed="false">list</button>
+        </div>
+      </div>
+      <div class="post-feed" data-post-feed>
+        {% for post in collections.posts %}
+        {% include "post-card.njk" %}
+        {% endfor %}
+      </div>
+      <p class="search-empty mono" data-search-empty hidden>no posts match that search<span class="mark">.</span></p>
+      {% else %}
+      <div class="empty-state">
+        <p>No posts yet<span class="mark">.</span></p>
+        <p class="mono">Add a post folder in <code>posts/</code> to publish the first note. <a href="https://github.com/TibeDev/tibedev.github.io/blob/master/BLOG.md" target="_blank" rel="noopener">read the posting guide ↗</a></p>
+      </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>

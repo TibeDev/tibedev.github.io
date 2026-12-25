@@ -1,0 +1,16 @@
+{
+  "name": "tibedev.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "3.2.0",
+    "@11ty/eleventy-plugin-rss": "4.0.1",
+    "@11ty/eleventy-plugin-syntaxhighlight": "5.0.2",
+    "markdown-it": "15.2.1"
+  }
+}

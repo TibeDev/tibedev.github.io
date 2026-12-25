@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/status" },
+    { "source": "/login", "destination": "/api/login" },
+    { "source": "/callback", "destination": "/api/callback" }
+  ]
+}
