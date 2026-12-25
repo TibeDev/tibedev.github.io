@@ -10,35 +10,28 @@ ogType: website
 bodyClass: blog-index
 ---
 {% set postCount = collections.posts | length %}
-<div class="wrap blog-page">
-  <header class="blog-intro">
-    <p class="kicker mono">blog<span class="mark">.</span></p>
-    <div class="blog-intro-row">
-      <div>
-        <h1 class="blog-title">notes<span class="mark">.</span></h1>
-        <p class="blog-lede">Random notes and longer articles about code, tools and whatever I'm building.</p>
-      </div>
-      <a class="rss-link mono" href="/blog/feed.xml">rss feed <span aria-hidden="true">↗</span></a>
-    </div>
-  </header>
-
+<div class="wrap blog-page" data-blog-page data-view="grid">
+  <h1 class="sr-only">Blog</h1>
   <div class="blog-layout">
     <div class="feed-col">
       {% if postCount %}
-      <div class="filter-bar">
-        <div class="filter-chips" role="group" aria-label="Filter posts by tag">
-          <button class="chip-btn" type="button" data-tag-filter="" aria-pressed="true">all <span class="chip-count">{{ postCount }}</span></button>
-          {% for item in collections.posts | tagCounts %}
-          <button class="chip-btn" type="button" data-tag-filter="{{ item.tag | escape }}" aria-pressed="false">{{ item.tag | escape }} <span class="chip-count">{{ item.count }}</span></button>
-          {% endfor %}
+      <div class="blog-bar">
+        <label class="search-field">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m12.8 12.8 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="sr-only">Search posts</span>
+          <input class="search-input mono" type="search" name="q" placeholder="search posts…" autocomplete="off" data-post-search>
+        </label>
+        <div class="view-toggle" role="group" aria-label="Post layout">
+          <button class="view-btn mono" type="button" data-view-set="grid" aria-pressed="true">grid</button>
+          <button class="view-btn mono" type="button" data-view-set="list" aria-pressed="false">list</button>
         </div>
-        <p class="filter-status mono" data-filter-count aria-live="polite">{{ postCount }} post{% if postCount != 1 %}s{% endif %}</p>
       </div>
       <div class="post-feed" data-post-feed>
         {% for post in collections.posts %}
         {% include "post-card.njk" %}
         {% endfor %}
       </div>
+      <p class="search-empty mono" data-search-empty hidden>no posts match that search<span class="mark">.</span></p>
       {% else %}
       <div class="empty-state">
         <p>No posts yet<span class="mark">.</span></p>
@@ -47,17 +40,5 @@ bodyClass: blog-index
       {% endif %}
     </div>
 
-    <aside class="activity" aria-labelledby="activity-title" data-github-activity>
-      <div class="activity-head">
-        <h2 class="activity-title" id="activity-title">recent github activity</h2>
-        <a class="activity-profile" href="https://github.com/{{ site.githubUsername }}" target="_blank" rel="noopener">@{{ site.githubUsername }} ↗</a>
-      </div>
-      <div class="activity-body" data-activity-list aria-live="polite" aria-busy="true">
-        <p class="activity-status mono">loading recent activity…</p>
-      </div>
-      <noscript>
-        <p class="activity-status mono">Enable JavaScript for recent activity, or <a href="https://github.com/{{ site.githubUsername }}">visit GitHub ↗</a>.</p>
-      </noscript>
-    </aside>
   </div>
 </div>

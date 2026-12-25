@@ -6,7 +6,7 @@ import {
   formatPostDate,
   isPostFile,
   isoDate,
-  normalizeTags,
+  isLongPost,
   parsePostDate,
   postFolderName,
   postSlug,
@@ -15,15 +15,44 @@ import {
   stripHtml,
 } from "./lib/blog.js";
 
+const md = markdownIt({
+  html: false,
+  linkify: true,
+  typographer: true,
+});
+const renderImage = md.renderer.rules.image;
+md.renderer.rules.image = (tokens, idx, options, env, self) => {
+  const token = tokens[idx];
+  const title = token.attrGet("title");
+  const parts = typeof title === "string" ? title.trim().split(/\s+/) : [];
+  let width = null;
+  let align = null;
+  let valid = parts.length > 0;
+  for (const part of parts) {
+    const widthMatch = part.match(/^width=(\d{1,3})%$/);
+    const alignMatch = part.match(/^align=(left|center|right)$/);
+    if (widthMatch && width === null) {
+      width = Math.min(100, Math.max(15, Number(widthMatch[1])));
+    } else if (alignMatch && align === null) {
+      align = alignMatch[1];
+    } else {
+      valid = false;
+    }
+  }
+  if (valid) {
+    const styles = [];
+    if (width !== null) styles.push(`width:${width}%`);
+    if (align === "left") styles.push("margin-left:0", "margin-right:auto");
+    else if (align === "right") styles.push("margin-left:auto", "margin-right:0");
+    else if (align === "center") styles.push("margin-left:auto", "margin-right:auto");
+    if (styles.length) token.attrSet("style", styles.join(";"));
+    token.attrs = (token.attrs || []).filter(([name]) => name !== "title");
+  }
+  return renderImage(tokens, idx, options, env, self);
+};
+
 export default function (eleventyConfig) {
-  eleventyConfig.setLibrary(
-    "md",
-    markdownIt({
-      html: false,
-      linkify: true,
-      typographer: true,
-    })
-  );
+  eleventyConfig.setLibrary("md", md);
 
   eleventyConfig.addPlugin(syntaxHighlight);
   eleventyConfig.addPlugin(rssPlugin, { timeZone: "UTC" });
@@ -44,7 +73,6 @@ export default function (eleventyConfig) {
     }
     const folder = postFolderName(this.inputPath);
     parsePostDate(data.date, folder);
-    normalizeTags(data.tags, folder);
   });
 
   eleventyConfig.addCollection("posts", (collectionApi) => {
@@ -55,7 +83,6 @@ export default function (eleventyConfig) {
     for (const item of posts) {
       const folder = postFolderName(item.inputPath);
       parsePostDate(item.data.date, folder);
-      normalizeTags(item.data.tags, folder);
     }
 
     return posts.sort((a, b) => {
@@ -68,25 +95,16 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("postTitle", postTitle);
-  eleventyConfig.addFilter("postTags", (value) => normalizeTags(value));
-  eleventyConfig.addFilter("tagCounts", (posts) => {
-    const counts = new Map();
-    for (const post of posts || []) {
-      for (const tag of normalizeTags(post.data.tags)) {
-        counts.set(tag, (counts.get(tag) || 0) + 1);
-      }
-    }
-    return [...counts.entries()]
-      .sort((a, b) => a[0].localeCompare(b[0]))
-      .map(([tag, count]) => ({ tag, count }));
-  });
   eleventyConfig.addFilter("postDate", formatPostDate);
   eleventyConfig.addFilter("isoDate", isoDate);
   eleventyConfig.addFilter("excerpt", (html, length = 180) => stripHtml(html, length));
+  eleventyConfig.addFilter("stripHtml", (html) => stripHtml(html));
+  eleventyConfig.addFilter("isLongPost", isLongPost);
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
   eleventyConfig.addFilter("resolvePostUrls", resolveRelativeUrls);
 
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("editor");
   eleventyConfig.addPassthroughCopy("index.html");
   eleventyConfig.addPassthroughCopy("posts/**/*", {
     mode: "html-relative",

@@ -1,33 +1,30 @@
-{% set cardTags = post.data.tags | postTags %}
 {% set cardTitle = post.data.title | postTitle %}
-<article class="feed-item{% if not cardTitle %} feed-note{% endif %}" data-post-item data-tags="{{ cardTags | json | escape }}">
+{% set postBody = post.templateContent | resolvePostUrls(post.url) %}
+{% set longPost = postBody | isLongPost %}
+<article class="feed-item{% if not cardTitle %} feed-note{% endif %}" data-post-item data-layout-key="{{ post.url }}" data-search="{{ (cardTitle ~ ' ' ~ (postBody | stripHtml)) | lower | escape }}">
   {% if cardTitle %}
-  <div class="feed-meta">
-    <time class="feed-date mono" datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>
-    {% if cardTags | length %}
-    <ul class="tag-list" aria-label="Tags">
-      {% for tag in cardTags %}<li class="tag mono">{{ tag | escape }}</li>{% endfor %}
-    </ul>
-    {% endif %}
-  </div>
   <h2 class="feed-title"><a href="{{ post.url }}">{{ cardTitle | escape }}</a></h2>
-  <p class="feed-excerpt">{{ post.templateContent | excerpt(200) | escape }}</p>
-  <div class="feed-actions">
-    <a class="read-link mono" href="{{ post.url }}">read post <span aria-hidden="true">→</span></a>
-    <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ post.url }}" aria-label="Copy link to {{ cardTitle | escape }}">copy link</button>
-  </div>
+  {% endif %}
+  {% if longPost %}
+  <p class="feed-excerpt">{{ postBody | excerpt(280) | escape }}</p>
   {% else %}
-  <div class="feed-meta">
-    <h2 class="feed-note-date"><a href="{{ post.url }}"><time class="mono" datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time></a></h2>
-    {% if cardTags | length %}
-    <ul class="tag-list" aria-label="Tags">
-      {% for tag in cardTags %}<li class="tag mono">{{ tag | escape }}</li>{% endfor %}
-    </ul>
-    {% endif %}
-    <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ post.url }}" aria-label="Copy link to note from {{ post.date | postDate }}">copy link</button>
-  </div>
   <div class="post-body feed-body">
-    {{ post.templateContent | resolvePostUrls(post.url) | safe }}
+    {{ postBody | safe }}
   </div>
   {% endif %}
+  <div class="feed-foot">
+    <p class="feed-date mono">
+      {% if cardTitle %}
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time>
+      {% else %}
+      <a href="{{ post.url }}"><time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time></a>
+      {% endif %}
+    </p>
+    <div class="feed-actions">
+      {% if longPost %}
+      <a class="read-link mono" href="{{ post.url }}">read full post <span aria-hidden="true">→</span></a>
+      {% endif %}
+      <button class="copy-btn mono" type="button" data-copy-url="{{ site.url }}{{ post.url }}" aria-label="Copy link to {{ (cardTitle or ('note from ' + (post.date | postDate))) | escape }}">copy link</button>
+    </div>
+  </div>
 </article>

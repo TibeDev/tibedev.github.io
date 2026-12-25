@@ -1,7 +1,6 @@
 ---
 date: 2026-12-25
 title: Hello, blog
-tags: [meta]
 ---
 
 This is the first post on the blog. It lives in `posts/hello-blog/` and exists so the feed, post pages and code highlighting have real content to render.
